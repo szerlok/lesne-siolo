@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+:root {
+  --color-cream: #f6efe0;
+  --color-cream-soft: #faf6ec;
+  --color-cream-deep: #ebe2cd;
+  --color-card: #eee5cf;
+  --color-forest: #3c4533;
+  --color-forest-soft: #4d5740;
+  --color-moss: #7c8359;
+  --color-bark: #6f5d3f;
+  --color-ink: #2c2e22;
+  --color-ink-soft: #4a4b3c;
+  --color-muted: #8a8772;
+  --color-line: #d9cfb5;
+}
+
+@theme inline {
+  --color-background: var(--color-cream);
+  --color-foreground: var(--color-ink);
+  --color-cream: var(--color-cream);
+  --color-cream-soft: var(--color-cream-soft);
+  --color-cream-deep: var(--color-cream-deep);
+  --color-card: var(--color-card);
+  --color-forest: var(--color-forest);
+  --color-forest-soft: var(--color-forest-soft);
+  --color-moss: var(--color-moss);
+  --color-bark: var(--color-bark);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-muted: var(--color-muted);
+  --color-line: var(--color-line);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+  --font-script: var(--font-script);
+}
+
+html,
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-body), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+.font-script {
+  font-family: var(--font-script), ui-serif, cursive;
+}
+
+.eyebrow {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-moss);
+  font-weight: 500;
+}
+
+.shell {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .shell {
+    padding-inline: 2rem;
+  }
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  background: var(--color-forest);
+  color: var(--color-cream-soft);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: background 0.2s ease, transform 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.btn-primary:hover {
+  background: var(--color-forest-soft);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: var(--color-forest);
+}
+
+/* Jasny wariant przycisku — na tle zdjęcia / ciemnym overlay'u w Hero. */
+.btn-on-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-cream-soft);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(6px);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-on-dark:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.85);
+  transform: translateY(-1px);
+}
+
+.card {
+  background: var(--color-card);
+  border-radius: 1.25rem;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.divider-dotted {
+  flex: 1;
+  border-bottom: 1px dotted var(--color-muted);
+  margin-inline: 0.5rem;
+  opacity: 0.55;
+  height: 1px;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 0.92rem;
+  color: var(--color-ink);
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-forest);
+}
+
+.nav-link[data-active="true"] {
+  color: var(--color-forest);
+  font-weight: 500;
+}
+
+.nav-link[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 1px;
+  background: var(--color-forest);
+}
+
+/* Stosowane na navbar leżącym na tle zdjęcia (Hero, przed przewinięciem). */
+.nav-on-dark .nav-link {
+  color: var(--color-cream-soft);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+.nav-on-dark .nav-link:hover {
+  color: #ffffff;
+}
+
+.nav-on-dark .nav-link[data-active="true"] {
+  color: #ffffff;
+}
+
+.nav-on-dark .nav-link[data-active="true"]::after {
+  background: #ffffff;
+}
+
+.leaf-deco {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.section-pad {
+  padding-top: clamp(3.5rem, 6vw, 5.5rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+::selection {
+  background: var(--color-forest);
+  color: var(--color-cream-soft);
+}
