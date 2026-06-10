@@ -25,9 +25,27 @@ export async function generateMetadata({
   const house = HOUSES.find((h) => h.id === id);
   if (!house) return { title: "Nie znaleziono domu" };
   const title = `${house.tree} (${house.name}) — ${house.area} m²`;
+  const url = `/domy/${house.id}`;
+  const image = house.photo ?? "/tlo.jpg";
   return {
     title,
     description: house.shortDescription,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      title: `${title} · Leśne Sioło`,
+      description: house.shortDescription,
+      url,
+      siteName: "Leśne Sioło",
+      locale: "pl_PL",
+      images: [{ url: image, alt: `${house.tree} (${house.name})` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} · Leśne Sioło`,
+      description: house.shortDescription,
+      images: [image],
+    },
   };
 }
 
