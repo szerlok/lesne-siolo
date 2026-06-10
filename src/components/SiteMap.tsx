@@ -14,6 +14,9 @@ import {
   SHAPE_BY_HOUSE_ID,
   SITE_MAP_BOUNDARY_PATH,
   SITE_MAP_VIEWBOX,
+  SITE_MAP_ROTATED_VIEWBOX,
+  SITE_MAP_ROTATE_TRANSFORM,
+  labelCounterRotate,
   type HouseShape,
 } from "@/data/siteMap";
 import { ArrowRight, CalendarIcon } from "./Icons";
@@ -180,7 +183,7 @@ function SiteMapSvg({
   return (
     <div className="relative rounded-3xl overflow-hidden bg-[color:var(--color-cream-deep)] border border-[color:var(--color-line)]">
       <svg
-        viewBox={`0 0 ${SITE_MAP_VIEWBOX.width} ${SITE_MAP_VIEWBOX.height}`}
+        viewBox={`${SITE_MAP_ROTATED_VIEWBOX.x} ${SITE_MAP_ROTATED_VIEWBOX.y} ${SITE_MAP_ROTATED_VIEWBOX.width} ${SITE_MAP_ROTATED_VIEWBOX.height}`}
         role="img"
         aria-label="Interaktywny plan osiedla Leśne Sioło"
         className="w-full h-auto block"
@@ -203,15 +206,17 @@ function SiteMapSvg({
           </clipPath>
         </defs>
 
-        {/* tło SVG */}
+        {/* tło SVG — wypełnia cały (powiększony) viewBox, nie obraca się */}
         <rect
-          x="0"
-          y="0"
-          width={SITE_MAP_VIEWBOX.width}
-          height={SITE_MAP_VIEWBOX.height}
+          x={SITE_MAP_ROTATED_VIEWBOX.x}
+          y={SITE_MAP_ROTATED_VIEWBOX.y}
+          width={SITE_MAP_ROTATED_VIEWBOX.width}
+          height={SITE_MAP_ROTATED_VIEWBOX.height}
           fill="#f3eddb"
         />
 
+        {/* cały plan obrócony o 45° zgodnie z ruchem wskazówek zegara */}
+        <g transform={SITE_MAP_ROTATE_TRANSFORM}>
         {/* wnętrze działki z teksturą trawy */}
         <g clipPath="url(#site-clip)">
           <rect
@@ -291,7 +296,12 @@ function SiteMapSvg({
               />
 
               {(isHover || isSelected) && (
-                <g>
+                <g
+                  transform={labelCounterRotate(
+                    shape.center.x,
+                    shape.bbox.y - 32
+                  )}
+                >
                   <rect
                     x={shape.center.x - 38}
                     y={shape.bbox.y - 46}
@@ -316,6 +326,7 @@ function SiteMapSvg({
             </g>
           );
         })}
+        </g>
       </svg>
     </div>
   );

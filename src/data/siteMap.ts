@@ -4,6 +4,39 @@
 
 export const SITE_MAP_VIEWBOX = { width: 1178.03, height: 1218.71 };
 
+// Obrót całego planu o 90° zgodnie z ruchem wskazówek zegara.
+// Geometria domów pozostaje bez zmian — obracamy wyłącznie warstwę renderowania,
+// a viewBox dopasowujemy tak, by obrócony plan nigdzie się nie obciął.
+export const SITE_MAP_ROTATION = 90;
+
+export const SITE_MAP_CENTER = {
+  x: SITE_MAP_VIEWBOX.width / 2,
+  y: SITE_MAP_VIEWBOX.height / 2,
+};
+
+const ROT_RAD = (SITE_MAP_ROTATION * Math.PI) / 180;
+const ROTATED_W =
+  Math.abs(SITE_MAP_VIEWBOX.width * Math.cos(ROT_RAD)) +
+  Math.abs(SITE_MAP_VIEWBOX.height * Math.sin(ROT_RAD));
+const ROTATED_H =
+  Math.abs(SITE_MAP_VIEWBOX.width * Math.sin(ROT_RAD)) +
+  Math.abs(SITE_MAP_VIEWBOX.height * Math.cos(ROT_RAD));
+
+export const SITE_MAP_ROTATED_VIEWBOX = {
+  x: SITE_MAP_CENTER.x - ROTATED_W / 2,
+  y: SITE_MAP_CENTER.y - ROTATED_H / 2,
+  width: ROTATED_W,
+  height: ROTATED_H,
+};
+
+// Łańcuch transform dla głównej grupy renderującej plan.
+export const SITE_MAP_ROTATE_TRANSFORM = `rotate(${SITE_MAP_ROTATION} ${SITE_MAP_CENTER.x} ${SITE_MAP_CENTER.y})`;
+
+// Kontr-obrót etykiety wokół zadanego punktu, aby tekst pozostał poziomy.
+export function labelCounterRotate(pivotX: number, pivotY: number) {
+  return `rotate(${-SITE_MAP_ROTATION} ${pivotX} ${pivotY})`;
+}
+
 export const SITE_MAP_BOUNDARY_PATH =
   "M519.96,1218.71l-1.49-2.07L0,496.78l2.25-2.1L530.54,0l391.6,293.02c15.56-9.31,45.57-23.02,84.12-20.44,47.66,3.21,79.69,29.66,91.25,40.88l.42.41,75.54,148.67.1.38c4.22,16.58,11.49,60-12.15,105-19.66,37.43-50.15,56.38-68.14,64.81l67.11,379.86-640.43,206.11ZM9.28,497.68l513.38,712.8,629.77-202.68-67-379.21,2.5-1.11c16.71-7.43,47.66-25.47,67.28-62.81,22.34-42.53,15.7-83.58,11.66-99.65l-74.66-146.94c-11.34-10.9-41.63-35.5-86.42-38.51-38.35-2.57-67.83,11.83-82,20.64l-2.03,1.26-1.92-1.43L531.05,9.12,9.28,497.68Z";
 

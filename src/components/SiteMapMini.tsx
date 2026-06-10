@@ -11,6 +11,9 @@ import {
   HOUSE_SHAPES,
   SITE_MAP_BOUNDARY_PATH,
   SITE_MAP_VIEWBOX,
+  SITE_MAP_ROTATED_VIEWBOX,
+  SITE_MAP_ROTATE_TRANSFORM,
+  labelCounterRotate,
   type HouseShape,
 } from "@/data/siteMap";
 
@@ -79,7 +82,7 @@ export default function SiteMapMini({ activeId }: { activeId: string }) {
     <div>
       <div className="relative rounded-3xl overflow-hidden bg-[color:var(--color-cream-deep)] border border-[color:var(--color-line)]">
         <svg
-          viewBox={`0 0 ${SITE_MAP_VIEWBOX.width} ${SITE_MAP_VIEWBOX.height}`}
+          viewBox={`${SITE_MAP_ROTATED_VIEWBOX.x} ${SITE_MAP_ROTATED_VIEWBOX.y} ${SITE_MAP_ROTATED_VIEWBOX.width} ${SITE_MAP_ROTATED_VIEWBOX.height}`}
           role="img"
           aria-label="Plan osiedla Leśne Sioło z zaznaczonym bieżącym domem"
           className="w-full h-auto block"
@@ -103,13 +106,14 @@ export default function SiteMapMini({ activeId }: { activeId: string }) {
           </defs>
 
           <rect
-            x="0"
-            y="0"
-            width={SITE_MAP_VIEWBOX.width}
-            height={SITE_MAP_VIEWBOX.height}
+            x={SITE_MAP_ROTATED_VIEWBOX.x}
+            y={SITE_MAP_ROTATED_VIEWBOX.y}
+            width={SITE_MAP_ROTATED_VIEWBOX.width}
+            height={SITE_MAP_ROTATED_VIEWBOX.height}
             fill="#f3eddb"
           />
 
+          <g transform={SITE_MAP_ROTATE_TRANSFORM}>
           <g clipPath="url(#mini-site-clip)">
             <rect
               x="0"
@@ -185,7 +189,12 @@ export default function SiteMapMini({ activeId }: { activeId: string }) {
                 />
 
                 {isActive && (
-                  <g>
+                  <g
+                    transform={labelCounterRotate(
+                      shape.center.x,
+                      shape.bbox.y - 40
+                    )}
+                  >
                     <rect
                       x={shape.center.x - 50}
                       y={shape.bbox.y - 56}
@@ -209,7 +218,12 @@ export default function SiteMapMini({ activeId }: { activeId: string }) {
                 )}
 
                 {!isActive && isHover && (
-                  <g>
+                  <g
+                    transform={labelCounterRotate(
+                      shape.center.x,
+                      shape.bbox.y - 32
+                    )}
+                  >
                     <rect
                       x={shape.center.x - 48}
                       y={shape.bbox.y - 46}
@@ -234,6 +248,7 @@ export default function SiteMapMini({ activeId }: { activeId: string }) {
               </g>
             );
           })}
+          </g>
         </svg>
       </div>
 
